@@ -36,8 +36,8 @@ Cần có Google Chrome hoặc Microsoft Edge (Windows có sẵn Edge). Gỡ cà
 
 ## Cài đặt trên macOS
 
-1. Mở tệp `.dmg`, bấm đúp **Cài đặt AI Video Studio.command**.
-2. Nếu macOS báo không mở được vì *không xác minh được nhà phát triển*: bấm **Xong**, mở **System Settings → Privacy & Security**, kéo xuống bấm **Open Anyway**, nhập mật khẩu rồi bấm **Open**. (macOS 14 trở về trước: bấm chuột phải vào tệp → **Open** → **Open**.)
+1. Mở tệp `.dmg`, bấm đúp **Cài đặt AI Video Studio**.
+2. macOS hỏi *"Cài đặt AI Video Studio" là ứng dụng tải từ Internet…*: bấm **Mở** (Open). Bộ cài đã được ký số Developer ID và Apple xác minh (notarize), không cần vào System Settings.
 3. Cửa sổ Terminal tự cài Homebrew, ffmpeg, Node.js, Python, Google Chrome (nếu máy chưa có) và thư viện AI. Khi được hỏi, bấm **Enter** để đồng ý; Homebrew sẽ hỏi mật khẩu đăng nhập Mac.
 4. Cài xong, mở app **AI Video Studio** trong Launchpad hoặc `~/Applications`. Kéo video vào icon app là tạo dự án.
 

@@ -1,13 +1,10 @@
 AI Video Studio — cài trên macOS
 ================================
 
-1. Bấm đúp "Cài đặt AI Video Studio.command".
+1. Bấm đúp "Cài đặt AI Video Studio".
 
-2. Nếu macOS báo không mở được vì "không xác minh được nhà phát triển":
-   - Bấm "Xong" (Done) để đóng thông báo.
-   - Mở  Cài đặt hệ thống (System Settings) → Quyền riêng tư & Bảo mật (Privacy & Security).
-   - Kéo xuống, bấm "Vẫn mở" (Open Anyway), nhập mật khẩu, rồi bấm "Mở" (Open).
-   (macOS 14 trở về trước: bấm chuột phải vào tệp → Mở → Mở.)
+2. macOS hỏi đây là ứng dụng tải từ Internet, có muốn mở không: bấm "Mở" (Open).
+   Bộ cài đã được ký số Developer ID và Apple xác minh (notarize).
 
 3. Cửa sổ Terminal mở ra và tự cài: Homebrew, ffmpeg, Node.js, Python, Google Chrome
    (nếu máy chưa có), rồi thư viện AI. Lần đầu mất khoảng 5–15 phút.
