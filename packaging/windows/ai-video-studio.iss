@@ -63,8 +63,8 @@ Source: "{#Src}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ign
 [Run]
 ; Cửa sổ đen hiện tiến độ; install.cmd dừng ở cuối để người dùng đọc kết quả.
 Filename: "{cmd}"; Parameters: "/c """"{app}\install.cmd"" -Yes"""; WorkingDir: "{app}"; StatusMsg: "{cm:RunDeps}"; Flags: waituntilterminated; Check: not WizardSilent
-; Cài im lặng (/VERYSILENT, dùng cho kiểm thử tự động): chạy thẳng install.ps1, không dừng.
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\install.ps1"" -Yes"; WorkingDir: "{app}"; Flags: waituntilterminated runhidden; Check: WizardSilent
+; Cài im lặng (/VERYSILENT, dùng cho kiểm thử tự động): chạy thẳng install.ps1, không dừng, ghi log ra install-log.txt.
+Filename: "{cmd}"; Parameters: "/c powershell.exe -NoProfile -ExecutionPolicy Bypass -File ""{app}\install.ps1"" -Yes > ""{app}\install-log.txt"" 2>&1"; WorkingDir: "{app}"; Flags: waituntilterminated runhidden; Check: WizardSilent
 Filename: "{app}\studio.cmd"; Description: "{cm:OpenNow}"; Flags: postinstall nowait skipifsilent shellexec unchecked
 
 [UninstallRun]

@@ -32,7 +32,24 @@ pause_end() {
   { read -r _ </dev/tty; } 2>/dev/null || true
 }
 node_ok() { command -v node >/dev/null && [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -ge 18 ]; }
-py_ok()   { command -v python3 >/dev/null && python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; }
+# Thư viện AI (faster-whisper → av, rembg → onnxruntime) chỉ có bản dựng sẵn cho Python 3.10–3.13;
+# Python mới hơn (3.14, 3.15…) phải tự biên dịch và thường lỗi. Chọn một python hợp lệ, gắn làm "python3".
+py_fit()  { "$1" -c 'import sys; sys.exit(not ((3, 10) <= sys.version_info[:2] <= (3, 13)))' 2>/dev/null; }
+SHIM=""
+pick_python() {
+  local c p
+  for c in python3.12 python3.13 python3.11 python3.10 python3 \
+    /opt/homebrew/opt/python@3.12/bin/python3.12 /usr/local/opt/python@3.12/bin/python3.12; do
+    p="$(command -v "$c" 2>/dev/null)" || continue
+    py_fit "$p" || continue
+    SHIM="${AVS_HOME:-$HOME/.ai-video-studio}/pybin"; mkdir -p "$SHIM"   # cố định: venv trỏ vào đây
+    ln -sf "$p" "$SHIM/python3"; ln -sf "$p" "$SHIM/python"
+    case ":$PATH:" in *":$SHIM:"*) ;; *) export PATH="$SHIM:$PATH";; esac
+    return 0
+  done
+  return 1
+}
+py_ok()   { pick_python && python3 -c 'import ensurepip, venv' 2>/dev/null; }
 
 cat <<'EOF'
 
@@ -73,11 +90,11 @@ if [ "$OS" = Darwin ]; then
   PKGS=()
   command -v ffmpeg >/dev/null || PKGS+=(ffmpeg)
   node_ok || PKGS+=(node)
-  py_ok || PKGS+=(python)
+  py_ok || PKGS+=(python@3.12)
   if [ ${#PKGS[@]} -gt 0 ]; then
     say "Cài bằng Homebrew: ${PKGS[*]}"
     brew install "${PKGS[@]}"
-    hash -r
+    hash -r; pick_python || true
   fi
   if ! find_chrome; then
     say "Chưa có Google Chrome (dùng để render video)."
@@ -114,7 +131,7 @@ elif [ "$OS" = Linux ]; then
     else
       die "Không nhận ra trình quản lý gói. Tự cài: ffmpeg, Node.js ≥ 18 (kèm npm), Python ≥ 3.10 (kèm venv), rồi chạy lại."
     fi
-    hash -r
+    hash -r; pick_python || true
   fi
   if ! find_chrome; then
     say "Chưa có Google Chrome / Chromium (dùng để render video)."
@@ -131,7 +148,7 @@ fi
 
 command -v ffmpeg >/dev/null || die "Vẫn thiếu ffmpeg."
 node_ok || die "Vẫn thiếu Node.js ≥ 18."
-py_ok || die "Vẫn thiếu Python ≥ 3.10."
+py_ok || die "Cần Python 3.10–3.13 (kèm venv). Python mới hơn chưa chạy được thư viện AI. Cài python3.12 rồi chạy lại."
 find_chrome || die "Vẫn thiếu Google Chrome hoặc Chromium. Cài tại https://www.google.com/chrome/ rồi chạy lại."
 export CHROME_PATH="$CHROME"
 ok "ffmpeg · Node.js $(node -v) · $(python3 -V) · trình duyệt: $CHROME"
@@ -160,6 +177,9 @@ if command -v rsync >/dev/null; then rsync -a "$SRC/" "$DEST/"; else cp -R "$SRC
 chmod +x "$DEST"/*.sh "$DEST"/scripts/*.sh 2>/dev/null || true
 
 # ───────────────────────── 3. Cài thư viện + app ─────────────────────────
+# venv cũ dựng bằng Python không hợp lệ (vd 3.15) → dựng lại
+VPY="$DEST/scripts/.venv/bin/python"
+if [ -e "$VPY" ] && ! py_fit "$VPY"; then say "Dựng lại thư viện Python (bản cũ dùng Python không hợp lệ)"; rm -rf "$DEST/scripts/.venv"; fi
 bash "$DEST/install.sh" || die "Cài thư viện lỗi (xem dòng báo lỗi ở trên). Chạy lại trình cài để thử tiếp."
 
 if [ "$OS" = Linux ]; then

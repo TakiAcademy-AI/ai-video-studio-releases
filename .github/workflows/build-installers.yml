@@ -99,9 +99,13 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y --no-progress | Out-Null }
+          # Máy chủ CI không có winget: cài sẵn ffmpeg rồi làm mới PATH để bộ cài thấy (máy Windows 10/11 thật dùng winget)
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          ffmpeg -version | Select-Object -First 1; node -v; py --list
           $exe = (Get-ChildItem out\*.exe)[0].FullName
           $p = Start-Process $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/LOG=$PWD\setup.log" -Wait -PassThru
-          "exit: $($p.ExitCode)"; Get-Content setup.log -Tail 30
+          "exit: $($p.ExitCode)"; Get-Content setup.log -Tail 15
+          '--- install-log.txt ---'; Get-Content 'C:\AI\ai-video-studio\install-log.txt' -ErrorAction SilentlyContinue | Select-Object -Last 60
           if ($p.ExitCode) { exit 1 }
       - name: Kiểm tra cài đặt + mở Studio
         shell: pwsh
