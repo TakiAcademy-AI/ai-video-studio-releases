@@ -1,0 +1,24 @@
+AI Video Studio — cài trên macOS
+================================
+
+1. Bấm đúp "Cài đặt AI Video Studio.command".
+
+2. Nếu macOS báo không mở được vì "không xác minh được nhà phát triển":
+   - Bấm "Xong" (Done) để đóng thông báo.
+   - Mở  Cài đặt hệ thống (System Settings) → Quyền riêng tư & Bảo mật (Privacy & Security).
+   - Kéo xuống, bấm "Vẫn mở" (Open Anyway), nhập mật khẩu, rồi bấm "Mở" (Open).
+   (macOS 14 trở về trước: bấm chuột phải vào tệp → Mở → Mở.)
+
+3. Cửa sổ Terminal mở ra và tự cài: Homebrew, ffmpeg, Node.js, Python, Google Chrome
+   (nếu máy chưa có), rồi thư viện AI. Lần đầu mất khoảng 5–15 phút.
+   Khi được hỏi, bấm Enter để đồng ý. Homebrew sẽ hỏi mật khẩu đăng nhập Mac.
+
+4. Cài xong: mở app "AI Video Studio" trong Launchpad hoặc ~/Applications.
+   Kéo video vào icon app để tạo dự án.
+
+Cách khác (không cần mở .dmg), dán vào Terminal:
+  curl -fsSL https://github.com/TakiAcademy-AI/ai-video-studio-releases/releases/latest/download/setup-unix.sh | bash
+
+Bật tính năng AI: cài Claude Code (https://docs.claude.com/claude-code), chạy "claude" một lần để đăng nhập.
+
+Tác giả: Nguyễn Tất Kiểm · Tặng khoá học AI miễn phí: https://nguyentatkiem.com.vn/aiplusntk/
