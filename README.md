@@ -2,7 +2,7 @@
 
 > **Tác giả: Nguyễn Tất Kiểm** · 🎁 **Tặng khoá học AI miễn phí:** <https://nguyentatkiem.com.vn/aiplusntk/>
 
-Phần mềm edit video chạy ngay trên máy (**Windows 10/11** và **macOS**), có AI hỗ trợ. Dùng để làm Reels, TikTok, YouTube Shorts và video ngang YouTube.
+Phần mềm edit video chạy ngay trên máy (**Windows 10/11**, **macOS** và **Linux**), có AI hỗ trợ. Dùng để làm Reels, TikTok, YouTube Shorts và video ngang YouTube.
 
 - 28 gói style, 90 template có video xem trước, khoảng 200 khối hoạt ảnh HyperFrames.
 - **Tự lái:** thả video thô vào, khoảng 2 phút sau có video hoàn chỉnh với phụ đề, b-roll, nhạc, SFX, ảnh bìa và caption.
@@ -17,33 +17,43 @@ Phần mềm edit video chạy ngay trên máy (**Windows 10/11** và **macOS**)
 
 | Hệ điều hành | Tệp |
 |---|---|
-| Windows 10/11 và macOS | `ai-video-studio-<phiên bản>.zip` |
+| Windows 10/11 (64-bit) | `AI-Video-Studio-<phiên bản>-win-x64-setup.exe` |
+| macOS (chip Apple M1–M4 và Intel) | `AI-Video-Studio-<phiên bản>-mac.dmg` |
+| Linux (Ubuntu, Debian, Fedora, Arch, openSUSE) | `AI-Video-Studio-<phiên bản>-linux.run` |
+| Mã nguồn (cài thủ công) | `ai-video-studio-<phiên bản>.zip` |
 
-Cần ổ đĩa còn trống khoảng 3 GB (gồm thư viện AI tải về lúc cài) và có mạng trong lúc cài.
+Cần ổ đĩa còn trống khoảng 3 GB và có mạng trong lúc cài. Bộ cài tự tải thư viện AI và các công cụ còn thiếu (ffmpeg, Node.js, Python). Lần đầu mất khoảng 5–15 phút.
 
 ## Cài đặt trên Windows 10/11
 
-1. Giải nén tệp `.zip`, ví dụ vào `C:\AI\` (nên để đường dẫn ngắn, không dấu).
-2. Mở thư mục `ai-video-studio`, **bấm đúp `install.cmd`**.
-3. Nếu Windows hiện **"Windows protected your PC"**, bấm **More info**, rồi **Run anyway**.
-4. Thiếu ffmpeg, Node.js hay Python thì trình cài hỏi *"Cài tự động bằng winget? (Y/n)"*. Bấm **Y** rồi Enter. Nếu cài xong vẫn báo thiếu, đóng cửa sổ rồi bấm đúp `install.cmd` lần nữa.
-5. Cài xong, mở bằng lối tắt **AI Video Studio** trên Desktop.
+1. Mở tệp `.exe` vừa tải về.
+2. Nếu Windows hiện **"Windows protected your PC"**, bấm **More info**, rồi **Run anyway**. Cảnh báo này xuất hiện vì bộ cài chưa được ký số.
+3. Bấm **Tiếp** tới khi bắt đầu cài. App được cài vào `C:\AI\ai-video-studio`, không cần quyền quản trị.
+4. Một **cửa sổ đen** mở ra để cài ffmpeg, Node.js, Python và thư viện AI. Đợi tới khi báo **"Cài xong"**, rồi bấm phím bất kỳ để đóng.
+5. Mở bằng lối tắt **AI Video Studio** ngoài Desktop hoặc trong Start Menu. Giữ cửa sổ đen (máy chủ) mở trong lúc dùng.
 
-Cần có Google Chrome hoặc Microsoft Edge (dùng để render video).
+Cần có Google Chrome hoặc Microsoft Edge (Windows có sẵn Edge). Gỡ cài đặt: **Settings → Apps → AI Video Studio → Uninstall**. Dự án của bạn ở `%USERPROFILE%\.ai-video-studio` được giữ lại.
 
 ## Cài đặt trên macOS
 
-1. Cài công cụ (bỏ qua nếu đã có). Chưa có Homebrew thì cài tại <https://brew.sh>, rồi mở **Terminal** chạy:
-   ```
-   brew install ffmpeg node python
-   brew install --cask google-chrome
-   ```
-2. Giải nén tệp `.zip` vào thư mục Home.
-3. Trong Terminal chạy:
-   ```
-   cd ~/ai-video-studio && bash install.sh
-   ```
-4. Mở app **AI Video Studio** trong `~/Applications`. Kéo video vào icon app là tạo dự án.
+1. Mở tệp `.dmg`, bấm đúp **Cài đặt AI Video Studio.command**.
+2. Nếu macOS báo không mở được vì *không xác minh được nhà phát triển*: bấm **Xong**, mở **System Settings → Privacy & Security**, kéo xuống bấm **Open Anyway**, nhập mật khẩu rồi bấm **Open**. (macOS 14 trở về trước: bấm chuột phải vào tệp → **Open** → **Open**.)
+3. Cửa sổ Terminal tự cài Homebrew, ffmpeg, Node.js, Python, Google Chrome (nếu máy chưa có) và thư viện AI. Khi được hỏi, bấm **Enter** để đồng ý; Homebrew sẽ hỏi mật khẩu đăng nhập Mac.
+4. Cài xong, mở app **AI Video Studio** trong Launchpad hoặc `~/Applications`. Kéo video vào icon app là tạo dự án.
+
+**Cách khác, không cần mở .dmg:** dán vào Terminal
+
+```
+curl -fsSL https://github.com/TakiAcademy-AI/ai-video-studio-releases/releases/latest/download/setup-unix.sh | bash
+```
+
+## Cài đặt trên Linux
+
+```
+bash AI-Video-Studio-<phiên bản>-linux.run
+```
+
+Bộ cài dùng `apt`, `dnf`, `pacman` hoặc `zypper` để cài ffmpeg, Node.js ≥ 18, Python ≥ 3.10 và Chrome/Chromium nếu còn thiếu (sẽ hỏi mật khẩu `sudo`). App được cài vào `~/ai-video-studio`, có mục **AI Video Studio** trong menu ứng dụng và lệnh `ai-video-studio`. Cũng có thể cài bằng lệnh `curl … | bash` ở mục macOS.
 
 ## Bật tính năng AI (nên có)
 
@@ -51,7 +61,7 @@ Cài **Claude Code CLI** theo <https://docs.claude.com/claude-code>, rồi chạ
 
 ## Cập nhật bản mới
 
-Tải zip mới, giải nén **đè lên** thư mục cũ, rồi chạy lại `install.cmd` (Windows) hoặc `bash install.sh` (macOS). Dự án và cài đặt của bạn nằm ở `~/.ai-video-studio`, không bị mất.
+Tải bộ cài mới và chạy lại như lần đầu. Thư viện đã cài được giữ lại nên lần sau nhanh hơn. Dự án và cài đặt của bạn nằm ở `~/.ai-video-studio`, không bị mất.
 
 ## Ảnh chụp ứng dụng
 
