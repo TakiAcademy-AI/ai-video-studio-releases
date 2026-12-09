@@ -32,9 +32,9 @@ pause_end() {
   { read -r _ </dev/tty; } 2>/dev/null || true
 }
 node_ok() { command -v node >/dev/null && [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -ge 18 ]; }
-# Thư viện AI (faster-whisper → av, rembg → onnxruntime) chỉ có bản dựng sẵn cho Python 3.10–3.13;
+# Thư viện AI (faster-whisper → av, rembg → onnxruntime) chỉ có bản dựng sẵn cho Python 3.10–3.14;
 # Python mới hơn (3.14, 3.15…) phải tự biên dịch và thường lỗi. Chọn một python hợp lệ, gắn làm "python3".
-py_fit()  { "$1" -c 'import sys; sys.exit(not ((3, 10) <= sys.version_info[:2] <= (3, 13)))' 2>/dev/null; }
+py_fit()  { "$1" -c 'import sys; sys.exit(not ((3, 10) <= sys.version_info[:2] <= (3, 14)))' 2>/dev/null; }
 SHIM=""
 pick_python() {
   local c p
@@ -148,7 +148,7 @@ fi
 
 command -v ffmpeg >/dev/null || die "Vẫn thiếu ffmpeg."
 node_ok || die "Vẫn thiếu Node.js ≥ 18."
-py_ok || die "Cần Python 3.10–3.13 (kèm venv). Python mới hơn chưa chạy được thư viện AI. Cài python3.12 rồi chạy lại."
+py_ok || die "Cần Python 3.10–3.14 (kèm venv). Python mới hơn chưa chạy được thư viện AI. Cài python3.12 rồi chạy lại."
 find_chrome || die "Vẫn thiếu Google Chrome hoặc Chromium. Cài tại https://www.google.com/chrome/ rồi chạy lại."
 export CHROME_PATH="$CHROME"
 ok "ffmpeg · Node.js $(node -v) · $(python3 -V) · trình duyệt: $CHROME"
