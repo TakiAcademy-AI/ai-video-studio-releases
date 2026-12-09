@@ -9,7 +9,7 @@ Phần mềm edit video chạy ngay trên máy (**Windows 10/11** và **macOS**)
 - **Tạo style** bằng cách giải mã bất kỳ video nào bạn thích.
 - AI dựng giúp bằng Claude, không cần API key riêng.
 
-![Giao diện AI Video Studio](anh/01-giao-dien.jpg)
+![Giao diện AI Video Studio: mẫu tự bám lời thoại trên timeline](anh/01-giao-dien.jpg)
 
 ## ⬇️ Tải về
 
@@ -55,11 +55,17 @@ Tải zip mới, giải nén **đè lên** thư mục cũ, rồi chạy lại `i
 
 ## Ảnh chụp ứng dụng
 
-| [![Thư viện mẫu](anh/02-thu-vien-mau.jpg)](anh/02-thu-vien-mau.jpg) | [![Tạo style](anh/06-tao-style.jpg)](anh/06-tao-style.jpg) |
-|---|---|
-| [![AI dựng giúp](anh/04-ai-dung-giup.jpg)](anh/04-ai-dung-giup.jpg) | [![Tự động](anh/05-tu-dong.jpg)](anh/05-tu-dong.jpg) |
+Bấm vào ảnh để xem cỡ lớn. Video trong ảnh là clip mẫu đi kèm bộ cài.
 
-![Xuất video](anh/11-xuat.jpg)
+| [![Chi tiết mẫu: xem trước trên clip rồi bấm Dùng mẫu này](anh/02-chi-tiet-mau.jpg)](anh/02-chi-tiet-mau.jpg) | [![AI dựng giúp và kiểm tra chất lượng bằng Claude](anh/03-ai-dung-giup.jpg)](anh/03-ai-dung-giup.jpg) |
+|---|---|
+| **Thư viện 90 mẫu**: xem trước ngay trên clip, chọn là tự bám lời thoại | **AI dựng giúp**: Claude đọc lời thoại, đặt graphic, nhạc, SFX; tự kiểm tra lỗi |
+| [![Tự lái: thả video thô, nhận video hoàn chỉnh](anh/04-tu-lai.jpg)](anh/04-tu-lai.jpg) | [![Tạo style: clone phong cách từ video bất kỳ](anh/05-tao-style.jpg)](anh/05-tao-style.jpg) |
+| **Tự lái**: thả video thô hoặc dùng thư mục tự động | **Tạo style**: clone phong cách từ video bất kỳ hoặc từ mô tả |
+
+[![Xuất video 1080p, 720p, 4K, kèm khổ 1:1 và 16:9](anh/06-xuat-video.jpg)](anh/06-xuat-video.jpg)
+
+**Xuất video** 720p, 1080p, 4K; xuất thêm khổ vuông 1:1 và ngang 16:9 cùng lúc, kèm ảnh bìa và phụ đề .srt.
 
 ## Bản quyền
 
